@@ -1,7 +1,7 @@
 <img [src]="event().imageUrl" [alt]="event().title">
 <h3>{{ event().title }}</h3>
 <p>{{ event().category }} · {{ event().date | date:'dd/MM/yyyy' }}</p>
-<p>{{ event().price === 0 ? 'Gratuit' : (event().price | currency:'TND') }}</p>
+<p>{{ event().price === 0 ? 'Gratuit' : (event().price | currency:'TND':'symbol':'1.0-3') }}</p>
 <button [class.active]="favorite()" (click)="toggleFavorite.emit(event().id)">
   @if (favorite()) { Retirer des favoris } @else { Ajouter aux favoris }
 </button>
